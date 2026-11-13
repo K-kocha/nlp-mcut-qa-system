@@ -147,6 +147,72 @@ Students who have achieved an average of 80 points or Grade A- or above ...
 
 ---
 
+Week _10_：（本週主題）
+
+- **我請 AI 幫忙做什麼**：_BM25的TODO1、2__
+- **我寫的關鍵提示詞** (只貼你自己寫的部分)：
+  ```text
+  def search_tfidf(query, k=3):
+    # 用 TF-IDF 檢索：回傳和問題最相似的 k 個 chunks，格式是 [(列號, 分數), ...]
+
+    # 1. 問題也變成 TF-IDF 向量
+    #    用 transform，不用 fit_transform：沿用 chunks 建立的詞彙表和 IDF，
+    #    這樣問題的每一欄才會和 chunks 的每一欄對應到同一個詞。
+    #    問題中出現、但詞彙表裡沒有的詞，會被忽略。
+    #    [query] 要放在 list 裡，因為 transform 一次可以處理很多段文字。
+    q = tfidf.transform([query])                    # 大小：(1, 詞彙數)
+
+    # 2. 問題和每個 chunk 算相似度
+    #    X_tfidf @ q.T 是矩陣乘法：(chunks 數, 詞彙數) × (詞彙數, 1) = (chunks 數, 1)
+    #    每一列都是「一個 chunk 和問題的內積」；因為向量長度都是 1，內積就是 cosine 相似度。
+    #    .toarray() 把稀疏矩陣轉成一般的 numpy 陣列，.ravel() 把它攤平成一排數字。
+    scores = (X_tfidf @ q.T).toarray().ravel()      # 大小：(chunks 數,)
+
+    # 3. 分數由高到低，取前 k 個
+    #    np.argsort 回傳「由小到大排序後的位置」；加上負號 -scores，就變成由大到小。
+    order = np.argsort(-scores)[:k]
+
+    # 4. 回傳 (列號, 分數)；int() 和 float() 把 numpy 的數字轉成一般的 Python 數字
+    return [(int(i), float(scores[i])) for i in order]
+
+
+question = "每學期申請停修科目以幾科為限？"
+print("TFIDF")
+show(question, search_tfidf(question))
+
+輸出結果:
+TFIDF
+問題：每學期申請停修科目以幾科為限？
+  1. [0.515] Academic_Affairs｜A231060004_學生申請期中停修課程實施要點.pdf
+       ## 第二條 適用範圍  每學期申請停修科目以2科為限只限於選修課，惟停修後之總 學分數不得少於當學期應修最低學分數；延長修業年限學生 停修…
+  2. [0.305] Academic_Affairs｜A231060004_學生申請期中停修課程實施要點.pdf
+       ## 第四條 申請流程  學生申請停修課程應向授課教師提出（表單：  A031060104），經系主任同意後送至教務處課務組辦理。  停修後…
+  3. [0.293] Academic_Affairs｜A231060004_學生申請期中停修課程實施要點.pdf
+       ## 第七條 學分費用  停修科目依規定應繳學分費（學分學雜費、電腦實習費、語 言實習費），停修後，已繳者不予退費，未繳者須先完成補 繳後方…
+
+rank_bm25 套件的用法：
+- BM25Okapi(斷好詞的 chunks)：建立 BM25 模型
+- bm25.get_scores(斷好詞的問題)：回傳問題對每一個 chunk 的分數（numpy 陣列）
+
+請模仿上面的 search_tfidf，完成 search_bm25 中的兩行 TODO。
+
+from rank_bm25 import BM25Okapi
+
+tokenized_chunks = [tokenize(t) for t in texts]
+bm25 = BM25Okapi(tokenized_chunks)
+
+def search_bm25(query, k=3):
+    scores = ...   # TODO 1：用 bm25.get_scores(...) 算出問題對每個 chunk 的分數（記得問題也要先斷詞）
+    order = ...    # TODO 2：分數由高到低，取前 k 個的列號（參考 search_tfidf）
+    return [(int(i), float(scores[i])) for i in order]
+  ```
+- **AI 的答案第一次就能用嗎？** [x] 能　[ ] 不能，我改了 ___
+- **我怎麼確認 AI 的答案是對的** (測試、斷言、看輸出、查文件)：_測試_
+- **下次我會怎麼做**：_明確說明自己要做什麼給AI，再測試AI輸出結果。_
+
+---
+
+
 <!--
 ## 之後每週請複製這個區塊
 
