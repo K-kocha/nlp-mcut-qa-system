@@ -1,0 +1,20 @@
+{
+  "week": 13,
+  "model": "openai/gpt-oss-120b",
+  "checked_at": "2026-12-08T10:54:02",
+  "api_ok": true,
+  "env_ignored_by_git": true,
+  "no_context_answers": [
+    {
+      "question": "每學期申請停修科目以幾科為限？",
+      "truth": "2 科",
+      "model_answer": "每學期最多可申請停修 **2 科**。"
+    },
+    {
+      "question": "心理健康假一學期最多可以請幾天？",
+      "truth": "7 天",
+      "model_answer": "根據教育部規定，心理健康假每學期最高可請 **30 天**（含醫師證明的連續或分次請假）。"
+    }
+  ],
+  "reflection": "部分回答不相同，模型不確定的不會亂回答。"
+}
