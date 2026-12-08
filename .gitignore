@@ -49,3 +49,12 @@ data/processed/*
 # Week 10：模型與向量檔不上傳
 models/
 data/embeddings/
+
+# Week 12
+data/processed_v2/
+data/processed_v2_800/
+
+# Week 13
+.env
+.env.*
+!.env.example

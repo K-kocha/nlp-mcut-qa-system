@@ -235,13 +235,13 @@
     "Q10": {
       "tfidf": 0,
       "bm25": 0,
-      "dense": 0
+      "dense": 1
     }
   },
   "hit_at_3": {
     "tfidf": 0.3,
     "bm25": 0.3,
-    "dense": 0.7
+    "dense": 0.8
   },
   "my_questions": [
     {
