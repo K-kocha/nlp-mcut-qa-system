@@ -35,14 +35,14 @@
   - [x] 1-A
   - [x] 1-B
   - [x] 1-C
-- [ ] **結構健全度 (Mechanical Sanity)**：
-  - [ ] 拓撲錨定率
-  - [ ] 運用「中位數 (Median)」計算文本長度。
-- [ ] **語意品質 (Semantic Quality)**：
-  - [ ] (選修) 成功計算 Shannon Information Entropy (夏農資訊熵)，比較 Cleaned 與 Raw 資料的中位數資訊熵。
-- [ ] **觀測儀表板與報告**：
-  - [ ] 成功繪製 4 拼圖資料觀測儀表板 (4-Panel Dashboard)。
-  - [ ] 成功將核心評估指標匯出為根目錄下的 `metrics.json`。
+- [x] **結構健全度 (Mechanical Sanity)**：
+  - [x] 拓撲錨定率
+  - [x] 運用「中位數 (Median)」計算文本長度。
+- [x] **語意品質 (Semantic Quality)**：
+  - [x] (選修) 成功計算 Shannon Information Entropy (夏農資訊熵)，比較 Cleaned 與 Raw 資料的中位數資訊熵。
+- [x] **觀測儀表板與報告**：
+  - [x] 成功繪製 4 拼圖資料觀測儀表板 (4-Panel Dashboard)。
+  - [x] 成功將核心評估指標匯出為根目錄下的 `metrics.json`。
 
 ```
 =======
@@ -64,3 +64,45 @@
 - [x] **自己出題**：2 題，看 A、B、D 的排名
 - [x] (選做) 改一個設定再比較一次
 ```
+
+### Week 10 下課前檢查清單
+
+- [x] 所有 7 個 `TODO` 檢查都通過，notebook **保留輸出**並存檔
+- [x] 反思 3 題已作答
+- [x] `week10_retrieval_comparison.json` 已產生
+- [x] `requirements.txt` 和 `.gitignore` 已更新（由 `10_0_setup.ipynb` 自動完成）
+- [x] `AI_USAGE.md` 已新增 **Week 10** 段落：今天哪些地方問了 AI、AI 的回答哪裡正確或錯誤、你如何查證
+- [x] `README.md` 已更新：新增 **Week 10** 的說明（本週完成的內容、新增的檔案）
+- [x] commit & push，並**打開 GitHub 網頁確認**檔案已經上傳
+
+## 繳交（12/6 23:59 前）Week 13
+
+- [x] 所有 ✅ 都出現，notebook **保留輸出**並存檔
+- [x] 反思已作答
+- [x] `AI_USAGE.md` 新增 **Week 13** 段落
+- [x] `git status`：**不應該出現 `.env`**
+- [x] commit & push，並打開 GitHub 網頁確認
+
+### Week 14 README.md
+
+把下面的「Week 14 任務清單」貼到 `README.md` 最後，把完成的項目打勾（`[x]`）並填入數字：
+
+```text
+### Week 14: RAG Pipeline
+- [x] **檢索 R**：retrieve，用第 12 週的索引（策略 D）取前 5 名
+- [x] **組合提示 A**：build_prompt，只送中文 embed_text
+- [x] **生成 G**：Groq openai/gpt-oss-120b，引用條號、找不到就說找不到
+- [x] **11 題測試**：答對 _6_ / 8，校規沒有時說找不到 _2_ / 3
+- [x] **自己出 3 題並親自查證**
+- [x] （自學，12/27 前）Streamlit 網頁介面 app/app.py
+```
+
+### 下課前檢查清單
+
+- [x] 所有 `✅` 檢查都通過，notebook **保留輸出**並存檔
+- [x] 反思 3 題已作答
+- [x] `week14_rag_results.json` 已產生
+- [x] `README.md` 已新增 **Week 14** 任務清單
+- [x] `AI_USAGE.md` 已新增 **Week 14** 段落
+- [x] `git status` 中**沒有 `.env`**
+- [x] commit & push，並**打開 GitHub 網頁確認**

@@ -261,6 +261,46 @@ def fixed_chunks(text, size=500, overlap=100):
 <!--
 ## 之後每週請複製這個區塊
 
+## Week _14_：（RAG）
+
+- **我請 AI 幫忙做什麼**：_出題_
+- **我寫的關鍵提示詞** (只貼你自己寫的部分)：
+  ```text
+  # TODO 4：填入你的 3 個問題
+my_tests = [
+    {"question": "學生申請停修課程應向誰提出？", "evidence": ""},     # 校規有答案
+    {"question": "如果我辦理停修，這門課還會出現在成績單上嗎？", "evidence": ""},     # 校規有答案
+    {"question": "", "evidence": None},   # 校規沒有答案（evidence 保持 None）
+]
+
+assert all(t["question"].strip() for t in my_tests), "TODO 4：請填入 3 個問題"
+assert all(t["evidence"] and t["evidence"].strip() for t in my_tests[:2]), "前 2 題要填 evidence（從條文 text 原封不動複製）"
+assert my_tests[2]["evidence"] is None, "第 3 題是校規沒有答案的問題，evidence 保持 None"
+for t in my_tests:
+    assert t["question"] not in [x[1] for x in TESTS], f"「{t['question']}」和測試題相同，請換一題"
+for t in my_tests[:2]:
+    assert any(norm(t["evidence"]) in norm(c["text"]) for c in chunks), \
+        f"在 data/processed_v2/ 找不到「{t['evidence']}」：請從 JSON 的 text 原封不動複製"
+
+my_answers = []
+for t in my_tests:
+    r = rag(t["question"])
+    my_answers.append(r)
+    auto = {**check(r, t["evidence"]), "答對": "（請你親自查證）"}   # 自己出的題目沒有標準答案可以比，由你查證
+    print(f"═══ {t['question']}\n{r['answer']}\n   ↳ 程式列出的來源：{'、'.join(sources(r['contexts']))}\n   ↳ 自動檢查：{auto}\n")
+
+幫我從我給你的檔案內找前兩題的evidence
+不要看我給你的檔案幫我出第三題
+有放"v2_A231060004_學生申請期中停修課程實施要點"給AI
+  ```
+- **AI 的答案第一次就能用嗎？** [x] 能　[ ] 不能，我改了 ___
+- **我怎麼確認 AI 的答案是對的** (測試、斷言、看輸出、查文件)：_測試_
+- **下次我會怎麼做**：_清楚描述題示詞_
+-->
+
+<!--
+## 之後每週請複製這個區塊
+
 ## Week __：（本週主題）
 
 - **我請 AI 幫忙做什麼**：___

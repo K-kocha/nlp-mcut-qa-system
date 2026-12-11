@@ -13,3 +13,4 @@ scikit-learn
 sentence-transformers
 openai
 python-dotenv
+streamlit
